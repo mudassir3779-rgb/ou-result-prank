@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Osmania University Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 80px;
+      background: white;
+      padding: 30px;
+      width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h1 {
+      color: maroon;
+    }
+
+    input {
+      padding: 10px;
+      width: 90%;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: maroon;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #resultBox {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Osmania University</h1>
+  <h3>Examination Results 2026</h3>
+
+  <div class="container">
+    <p>Enter Hall Ticket Number</p>
+    <input type="text" id="htno" placeholder="Hall Ticket No">
+    <br>
+    <button onclick="getResult()">Submit</button>
+
+    <div id="resultBox"></div>
+  </div>
+
+  <script>
+    function getResult() {
+      let ht = document.getElementById("htno").value;
+
+      if(ht === "") {
+        alert("Please enter Hall Ticket Number");
+        return;
+      }
+
+      let fakeResults = [
+        "😂 FAIL in all subjects",
+        "🔥 TOPPER - 10.0 GPA",
+        "💀 0 Marks - Try again next year",
+        "🏆 Gold Medalist",
+        "📉 Attendance shortage - RESULT WITHHELD"
+      ];
+
+      let result = fakeResults[Math.floor(Math.random() * fakeResults.length)];
+
+      document.getElementById("resultBox").innerHTML =
+        "<br>Hall Ticket: <b>" + ht + "</b><br><br>" + result;
+    }
+  </script>
+
+</body>
+</html>
